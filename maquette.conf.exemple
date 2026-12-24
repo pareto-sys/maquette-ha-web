@@ -1,0 +1,29 @@
+# maquette.conf — lu (comme du shell) par les scripts lab_*.sh et sonde_client.sh.
+# Copier ce fichier en maquette.conf, a cote des scripts, puis l'adapter. Aucun secret ici.
+
+# Identifiants Proxmox des neuf conteneurs
+M1=301; M2=302; M3=303      # MariaDB Galera ; M1 est le noeud qu'on amorce (arrete le dernier, demarre le premier)
+H1=311; H2=312              # HAProxy + keepalived ; H1 est le maitre VRRP
+W1=321; W2=322              # nginx + WordPress
+F1=331; F2=332              # GlusterFS (volume wpdata) ; F1 est le premier serveur cite dans le fstab des web
+
+# Adresses, dans le meme ordre
+IP_M="10.0.40.11 10.0.40.12 10.0.40.13"
+IP_H="10.0.40.31 10.0.40.32"
+IP_W="10.0.40.21 10.0.40.22"
+IP_F="10.0.40.41 10.0.40.42"
+VIP=10.0.40.30              # adresse flottante portee par keepalived (web et base)
+CLIENTS=10.0.30.0/24        # reseau des clients autorises a joindre la VIP en HTTP (lab_fw.sh)
+
+# Facultatif
+#UP=/var/www/html/wordpress/wp-content/uploads    # point de montage du volume sur les serveurs web
+#BRIQUE=/data/gluster                              # repertoire de la brique sur les noeuds GlusterFS
+#GARDE='! pgrep -x vzdump >/dev/null'              # commande qui doit reussir avant tout arret ou demarrage
+                                                   # (ici : pas pendant une sauvegarde) ; FORCE=1 passe outre
+
+# Sonde client (sonde_client.sh), sur un hyperviseur qui a un pont dans le reseau des clients
+SONDE_PONT=vmbr1            # pont du reseau des clients
+SONDE_IP=10.0.30.250        # adresse libre de ce reseau (verifiee par une sonde ARP avant usage)
+SONDE_GW=10.0.30.1          # passerelle de ce reseau
+#SONDE_MASQUE=24
+#SONDE_JOURNAL=/root/sonde-lab.log

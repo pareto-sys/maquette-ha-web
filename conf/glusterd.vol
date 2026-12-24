@@ -1,0 +1,16 @@
+# /etc/glusterfs/glusterd.vol — identique sur les deux noeuds (glusterfs 11.1)
+# Seules les deux dernieres options sont ajoutees : GlusterFS 11 donne a chaque brique un port au hasard entre
+# base-port et max-port (49152-60999 par defaut). Reduire la plage permet une regle de pare-feu precise.
+volume management
+    type mgmt/glusterd
+    option working-directory /var/lib/glusterd
+    option transport-type socket
+    option transport.socket.keepalive-time 10
+    option transport.socket.keepalive-interval 2
+    option transport.socket.read-fail-log off
+    option transport.socket.listen-port 24007
+    option ping-timeout 0
+    option event-threads 1
+    option base-port 49152
+    option max-port  49160
+end-volume

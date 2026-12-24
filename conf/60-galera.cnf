@@ -1,0 +1,12 @@
+# /etc/mysql/mariadb.conf.d/60-galera.cnf — identique sur les trois noeuds (MariaDB 11.8, galera-4)
+# La liste gcomm:// doit citer les adresses REELLES des trois noeuds : une adresse fausse et le noeud reste seul.
+[galera]
+wsrep_on                 = ON
+wsrep_provider           = /usr/lib/galera/libgalera_smm.so
+wsrep_cluster_name       = "MariaDB Galera Cluster"
+wsrep_cluster_address    = gcomm://10.0.40.11,10.0.40.12,10.0.40.13
+binlog_format            = row
+default_storage_engine   = InnoDB
+innodb_autoinc_lock_mode = 2
+innodb_force_primary_key = 1
+bind-address             = 0.0.0.0

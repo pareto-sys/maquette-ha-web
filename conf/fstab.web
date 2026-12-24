@@ -1,0 +1,4 @@
+# Ligne de /etc/fstab des deux serveurs web : le volume wpdata sur le dossier des medias de WordPress.
+# Les deux noeuds sont cites : le montage se fait meme si le premier est absent.
+# Les options x-systemd.after sont posees par lab_ordre.sh (le montage attend le reseau du conteneur).
+10.0.40.41,10.0.40.42:/wpdata /var/www/html/wordpress/wp-content/uploads glusterfs defaults,_netdev,x-systemd.after=networking.service,x-systemd.after=eth0-up-lab.service 0 0

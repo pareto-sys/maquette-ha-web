@@ -1,0 +1,11 @@
+# /etc/systemd/system/eth0-up-lab.service — facultatif, dans chaque conteneur.
+# Contournement : au demarrage, eth0 (veth) restait parfois « down » faute de porteuse au bon moment.
+# lab_ordre.sh fait attendre cette unite a mariadb et au montage ; si elle n'existe pas, l'attente est sans effet.
+[Unit]
+Description=Remonte eth0 apres le demarrage (porteuse veth tardive)
+After=networking.service
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'sleep 2; ip link set eth0 up'
+[Install]
+WantedBy=multi-user.target
